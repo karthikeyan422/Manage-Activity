@@ -1,25 +1,35 @@
-import logo from './logo.svg';
-import './App.css';
+import Header from "./components/Header";
+import Card from "./components/Card";
+import Todo from "./components/Todo";
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div className="bg-black p-10">
+
+      <div className="bg-white p-9 border rounded-md ">
+        {/* Header */}
+        <Header />
+        {/* Card */}
+        <div className="flex justify-between gap-5 mx-5 my-5 flex-wrap">
+          <Card bgcolor={"#FCA201"} title={"23"} subtitle={"Chennai"} />
+          <Card bgcolor={"#375BEB"} title={"20 December"} subtitle={"15:03:24"} />
+          <Card bgcolor={"#10B981"} title={"Built Using"} subtitle={"React"} />
+
+        </div>
+        {/* Todo container */}
+        <Todo/>
+
+
+      </div>
+
+
+
     </div>
-  );
+
+
+
+
+  )
 }
 
 export default App;
