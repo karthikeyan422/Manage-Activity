@@ -1,35 +1,39 @@
-import Header from "./components/Header";
-import Card from "./components/Card";
-import Todo from "./components/Todo";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { useState } from 'react';
+import Signup from "./pages/Signup";
+import Login from "./pages/Login";
+import Landing from './pages/Landing';
 
-function App() {
-  return (
-    <div className="bg-black p-10">
+function App(){
 
-      <div className="bg-white p-9 border rounded-md ">
-        {/* Header */}
-        <Header />
-        {/* Card */}
-        <div className="flex justify-between gap-5 mx-5 my-5 flex-wrap">
-          <Card bgcolor={"#FCA201"} title={"23"} subtitle={"Chennai"} />
-          <Card bgcolor={"#375BEB"} title={"20 December"} subtitle={"15:03:24"} />
-          <Card bgcolor={"#10B981"} title={"Built Using"} subtitle={"React"} />
+const [users, setusers] = useState(
+
+    [
+        {
+            username: "norv",
+            password: "0323"
+        }
+    ]
+
+)
+
+
+    return (
+
+        <div>
+
+            <BrowserRouter>
+                <Routes>
+                    <Route path='/' element={<Signup users = {users} setusers = {setusers} />} ></Route>
+                    <Route path='/Login' element={<Login users = {users} setusers = {setusers} />} ></Route>
+                    <Route path='/Landing' element={<Landing />}></Route>
+                </Routes>
+            </BrowserRouter>
 
         </div>
-        {/* Todo container */}
-        <Todo/>
+    )
 
 
-      </div>
-
-
-
-    </div>
-
-
-
-
-  )
 }
 
-export default App;
+export default App
